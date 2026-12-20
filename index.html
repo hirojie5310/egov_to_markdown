@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>法令を Markdown に変換 | e-Gov 法令検索対応</title>
+  <link rel="icon" href="data:,">
+  <script defer src="./app.js"></script>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#f3f6f6;color:#162e40;font:16px/1.75 system-ui,"Yu Gothic",sans-serif}
+    main{width:min(720px,92%);margin:clamp(36px,12vh,140px) auto 36px}
+    header{display:flex;align-items:center;gap:12px;font-weight:700;color:#11695e}
+    header svg{width:40px;height:40px}
+    h1{font-size:clamp(23px,5.3vw,40px);letter-spacing:-.035em;line-height:1.4;margin:20px 0 10px}
+    p{margin:0;color:#485e6b}
+    form{background:white;padding:clamp(18px,5vw,36px);border-radius:18px;border:1px solid #d7e2e2;box-shadow:0 12px 36px #1737450b;margin:30px 0 20px}
+    label{font-weight:700}
+    input,button{font:inherit;border-radius:9px}
+    input{width:100%;padding:13px;border:1px solid #879da5;margin:10px 0 7px;color:inherit}
+    input::placeholder{color:#657985}
+    :focus-visible{outline:3px solid #319eaa;outline-offset:3px}
+    a,button{color:#08665c;text-underline-offset:4px}
+    button{cursor:pointer;border:none;font-weight:600}
+    button:disabled{opacity:.65;cursor:wait}
+    #example{background:none;padding:4px 0;font-size:14px;text-decoration:underline}
+    button[type=submit]{display:flex;align-items:center;justify-content:center;gap:10px;background:#086958;color:white;width:100%;padding:14px;margin-top:24px}
+    button[type=submit]:hover{background:#075246}
+    #status:not(:empty){margin-top:16px;color:#086958}
+    #status.error{color:#ad3122}
+    #file{overflow-wrap:anywhere}
+    footer{font-size:14px;color:#526974;padding:0 4px}
+    footer a{display:inline-block;margin-top:12px}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <svg viewBox="0 0 40 40" fill="none" stroke="white" stroke-width="2" aria-hidden="true">
+        <rect width="40" height="40" rx="10" fill="#086958" stroke="none"/>
+        <path d="M10 8h13l6 6v6M23 8v7h6M10 8v24h10M15 20h6m-6 5h4M28 22v11m-5-5 5 5 5-5"/>
+      </svg>
+      e-Gov 法令検索対応
+    </header>
+    <h1>法令を Markdown に変換</h1>
+    <p>法令ページのURLを入力すると、条文や表を含む .md ファイルを保存できます。</p>
+    <form novalidate>
+      <label for="url">法令ページのURL</label>
+      <input type="url" id="url" required spellcheck="false" autocomplete="off"
+        placeholder="https://laws.e-gov.go.jp/law/424CO0000000230" aria-describedby="status">
+      <button id="example" type="button">入力例を使う（原子力規制委員会組織令）</button>
+      <button type="submit">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>
+        </svg>
+        変換してダウンロード
+      </button>
+      <div id="status" role="status" aria-live="polite"></div>
+      <a id="file" hidden></a>
+    </form>
+    <footer>
+      変換はブラウザ内で行います。初回は実行環境の読み込みに時間がかかります。<br>
+      現行の法令が対象です。図や別紙などが省略される場合は、原文をご確認ください。<br>
+      <a href="https://laws.e-gov.go.jp/" target="_blank" rel="noopener noreferrer">e-Gov 法令検索を開く ↗</a>
+    </footer>
+  </main>
+</body>
+</html>
